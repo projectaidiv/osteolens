@@ -1,0 +1,53 @@
+{
+  "model": "MobileNetV2 (transfer learning)",
+  "tensorflow_version": "2.21.0",
+  "classes": [
+    "comminuted",
+    "greenstick",
+    "normal",
+    "spiral"
+  ],
+  "test_accuracy": 0.7241379022598267,
+  "fracture_sensitivity": 0.9761904761904762,
+  "normal_specificity": 0.75,
+  "n_test": 58,
+  "counts": {
+    "comminuted": {
+      "train": 115,
+      "val": 19,
+      "test": 14
+    },
+    "greenstick": {
+      "train": 91,
+      "val": 15,
+      "test": 16
+    },
+    "normal": {
+      "train": 115,
+      "val": 19,
+      "test": 16
+    },
+    "spiral": {
+      "train": 62,
+      "val": 12,
+      "test": 12
+    }
+  },
+  "ood": {
+    "threshold": 4354.756638377295,
+    "margin": 1.1,
+    "percentile": 99,
+    "bone_val_rejected": 0.0,
+    "bone_test_rejected": 0.0,
+    "non_bone_rejected": {
+      "natural_photos": 0.937,
+      "noise": 1.0,
+      "blank": 0.0
+    }
+  },
+  "datasets": [
+    "pkdarabi/bone-break-classification-image-dataset",
+    "bmadushanirodrigo/fracture-multi-region-x-ray-data"
+  ],
+  "trained_on": "2026-12-03"
+}
