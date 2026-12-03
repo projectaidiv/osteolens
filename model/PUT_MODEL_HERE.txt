@@ -1,0 +1,8 @@
+ضع هنا الملفات الأربعة اللي هتطلع من Colab بعد التدريب:
+  1) fracture_model.keras
+  2) class_names.json
+  3) ood_stats.npz        (بيخلّي الموقع يرفض الصور اللي مش أشعة عظام)
+  4) model_info.json      (أرقام الدقة بتظهر في صفحة "عن المشروع")
+
+Put the four files produced by the Colab notebook here:
+  fracture_model.keras, class_names.json, ood_stats.npz, model_info.json
