@@ -223,14 +223,14 @@ INFO = {
     },
     "normal": {
         "ar": {
-            "name": "لا يوجد كسر ظاهر (No fracture)",
-            "what": "الموديل ما لقاش علامات كسر من الأنواع اللي اتدرب عليها في الصورة دي.",
-            "note": "ده مش تأكيد إن العظم سليم 100%. الكسور الدقيقة (زي الشعرية) ممكن ما تظهرش في الأشعة العادية، فلو فيه ألم أو ورم أو صعوبة في الحركة اعرض نفسك على الطبيب.",
+            "name": "لم يتم التعرف على كسر",
+            "what": "الموديل ما قدرش يتعرف على علامات كسر واضحة في الصورة دي. ده مش معناه إن العظمة سليمة.",
+            "note": "الموديل مش بيقدر يأكد إن العظم سليم. الكسور الدقيقة (زي الشعرية) ممكن ما تظهرش في الأشعة العادية، فلو فيه ألم أو ورم أو صعوبة في الحركة اعرض نفسك على الطبيب.",
         },
         "en": {
-            "name": "No visible fracture",
-            "what": "The model did not find signs of the fracture types it was trained on in this image.",
-            "note": "This does not confirm the bone is 100% healthy. Subtle fractures (such as hairline ones) may not show on a plain X-ray, so if there is pain, swelling or difficulty moving, see a doctor.",
+            "name": "No fracture recognised",
+            "what": "The model could not recognise clear signs of a fracture in this image. This does not mean the bone is healthy.",
+            "note": "The model cannot confirm that a bone is healthy. Subtle fractures (such as hairline ones) may not show on a plain X-ray, so if there is pain, swelling or difficulty moving, see a doctor.",
         },
     },
 }

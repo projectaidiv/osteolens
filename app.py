@@ -84,7 +84,9 @@ def info_cards(key, age=None):
 
 
 def prob_bars(probs):
-    rows = ""
+    any_fx = 1.0 - probs.get("normal", 0.0)
+    rows = (f"<p style='margin:0 0 8px;font-size:.92rem'>{esc(t['any_fracture_prob'])}: "
+            f"<b style='color:#12263F'>{any_fx*100:.0f}%</b></p>")
     for k, p in sorted(probs.items(), key=lambda kv: -kv[1]):
         rows += (f"<div class='pbar'><div class='n'>{esc(name_of(k))}</div>"
                  f"<div class='b'><span style='width:{p*100:.1f}%;background:{'#1E8E5A' if k=='normal' else '#12263F'}'></span></div>"
