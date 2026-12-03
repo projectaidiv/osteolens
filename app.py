@@ -100,6 +100,8 @@ def hero(res):
     conf = f"{t['conf']}: {res['conf']*100:.0f}%"
     if s == "fracture":
         cls, k, v, d = "fracture", t["res_fracture"], name_of(res["top"]), conf
+    elif s == "other_fracture":
+        cls, k, v, d = "fracture", t["res_other_fracture"], name_of("other"), conf + " — " + t["other_fracture_msg"]
     elif s == "no_fracture":
         cls, k, v, d = "ok", t["res_no_fracture"], name_of("normal"), conf
     elif s == "fracture_unclear":
@@ -216,10 +218,10 @@ def analyze_tab():
             st.markdown(card(t["first_aid_title"], ul(t["first_aid"])), unsafe_allow_html=True)
         elif res["status"] == "no_fracture":
             st.markdown(f"<div class='note'>{esc(INFO['normal'][lang]['note'])}</div>", unsafe_allow_html=True)
-        elif res["status"] in ("fracture_unclear", "unclear"):
-            st.markdown(card(t["first_aid_title"], ul(t["first_aid"])) if res["status"] == "fracture_unclear" else "",
+        elif res["status"] in ("fracture_unclear", "unclear", "other_fracture"):
+            st.markdown(card(t["first_aid_title"], ul(t["first_aid"])) if res["status"] != "unclear" else "",
                         unsafe_allow_html=True)
-        if res["status"] in ("fracture", "fracture_unclear", "no_fracture", "unclear"):
+        if res["status"] in ("fracture", "other_fracture", "fracture_unclear", "no_fracture", "unclear"):
             st.markdown(card(t["prevent_general_title"], ul(t["prevent_general"])), unsafe_allow_html=True)
             st.markdown(f"<div class='note'>{esc(t['see_doctor'])}</div>", unsafe_allow_html=True)
         if res["status"] != "rejected":

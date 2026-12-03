@@ -211,6 +211,16 @@ INFO = {
             "treatment": "Treating the fracture together with the underlying cause; the medical team decides the plan.",
         },
     },
+    "other": {
+        "ar": {
+            "name": "كسر من نوع غير مُدرَّب عليه (Other fracture)",
+            "what": "الموديل شاف علامات كسر في الصورة، لكن نوعه مش من الأنواع اللي اتدرب على التعرف عليها.",
+        },
+        "en": {
+            "name": "Fracture of an untrained type (Other fracture)",
+            "what": "The model saw signs of a fracture, but its type is not among the types it was trained to recognise.",
+        },
+    },
     "normal": {
         "ar": {
             "name": "لا يوجد كسر ظاهر (No fracture)",

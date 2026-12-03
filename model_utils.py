@@ -24,6 +24,8 @@ def normalize_name(name: str) -> str:
     n = "".join(ch for ch in name.lower() if ch.isalpha())
     if n in ("normal", "notfractured", "nofracture", "healthy"):
         return "normal"
+    if n.startswith("other"):
+        return "other"
     for key in KEYS:
         if key in n:
             return key
@@ -93,13 +95,13 @@ def mahalanobis_min(feat: np.ndarray, means: np.ndarray, precision: np.ndarray) 
 
 def decide(probs: dict):
     """يرجع (الحالة، التصنيف الأعلى، ثقته).
-    الحالات: fracture / no_fracture / fracture_unclear / unclear"""
+    الحالات: fracture / other_fracture / no_fracture / fracture_unclear / unclear"""
     top = max(probs, key=probs.get)
     conf = probs[top]
     if top == "normal":
         status = "no_fracture" if conf >= NORMAL_CONF_THRESHOLD else "unclear"
     elif conf >= TYPE_CONF_THRESHOLD:
-        status = "fracture"
+        status = "other_fracture" if top == "other" else "fracture"
     elif 1.0 - probs.get("normal", 0.0) >= 0.5:
         status = "fracture_unclear"
     else:
@@ -108,7 +110,7 @@ def decide(probs: dict):
 
 
 def predict_image(image: Image.Image) -> dict:
-    """النتيجة دايمًا قاموس فيه status: rejected / fracture / no_fracture / fracture_unclear / unclear."""
+    """النتيجة دايمًا قاموس فيه status: rejected / fracture / other_fracture / no_fracture / fracture_unclear / unclear."""
     w, h = image.size
     if min(w, h) < MIN_SIDE:
         return {"status": "rejected", "reason": "too_small"}
